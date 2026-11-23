@@ -1,0 +1,86 @@
+
+precision: bf16-mixed
+device: cuda:0
+num_workers: 16
+num_threads: 1
+
+train:
+  training_data:
+    - data/ladas/train.lst
+
+  evaluation_data:
+    - data/ladas/val.lst
+
+  checkpoint_path: checkpoints
+  weights_format: safetensors
+
+  # Line classes
+  line_class_mapping: []
+
+  # Region classes (46 labels)
+  region_class_mapping:
+    - ['NumberingZone', 0]
+    - ['RunningTitleZone', 1]
+    - ['MainZone-PStructured', 2]
+    - ['MainZone-Ab', 3]
+    - ['MainZone-P', 4]
+    - ['MainZone-Head', 5]
+    - ['MarginTextZone-Ab', 6]
+    - ['DigitizationArtefactZone', 7]
+    - ['MainZone-PLabelled', 8]
+    - ['MainZone-Continued', 9]
+    - ['MainZone-Lg', 10]
+    - ['GraphicZone-Decoration', 11]
+    - ['MainZone-PStyled', 12]
+    - ['QuireMarksZone', 13]
+    - ['MainZone-DropCapital', 14]
+    - ['TableZone', 15]
+    - ['TitlePageZone', 16]
+    - ['MarginTextZone-PLabelled', 17]
+    - ['MarginTextZone-Continued', 18]
+    - ['MarginTextZone-P', 19]
+    - ['MainZone-PQuoted', 20]
+    - ['StampZone', 21]
+    - ['GraphicZone', 22]
+    - ['GraphicZone-P', 23]
+    - ['MarginTextZone-ManuscriptAddendum', 24]
+    - ['GraphicZone-Head', 25]
+    - ['MainZone-Signed', 26]
+    - ['MainZone-Item', 27]
+    - ['MainZone-Dateline', 28]
+    - ['MarginTextZone-PStructured', 29]
+    - ['TableZone-Head', 30]
+    - ['MusicZone', 31]
+    - ['MainZone-HeadStructured', 32]
+    - ['GraphicZone-Ab', 33]
+    - ['MainZone-Maths', 34]
+    - ['GraphicZone-Part', 35]
+    - ['FigureZone-Head', 36]
+    - ['FigureZone', 37]
+    - ['MarginTextZone-PStyled', 38]
+    - ['text', 39]
+    - ['MainZone-Address', 40]
+    - ['FormZone', 41]
+    - ['FormZone-Head', 42]
+    - ['MarginTextZone-Lg', 43]
+    - ['MarginTextZone-PQuoted', 44]
+    - ['MarginTextZone-Item', 45]
+
+  # Training parameters
+  epochs: 50
+  batch_size: 8
+  accumulate_grad_batches: 4
+
+  # Optimization
+  lrate: 1e-4
+  schedule: constant
+  warmup: 1000
+
+  # Data augmentation
+  augment: true
+
+  # Image resolution
+  image_size: [960, 960]
+
+  # Model
+  num_top_queries: 300
